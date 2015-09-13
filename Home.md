@@ -1,2 +1,2 @@
 Welcome to the PlegmaOpenBMS wiki!
-![](/wiki/screenshot.png)
+![](wiki/screenshot.png)
