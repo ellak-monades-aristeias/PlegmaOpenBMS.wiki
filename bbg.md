@@ -1,4 +1,4 @@
-**Beaglebone Green** is a cost efficient ($39), open-hardware, community-supported development platform for developers ideal for IoT solutions. It is based on the open-source hardware design of BeagleBone Black (BBB) with some modifications. It has two Grove connectors usefull for a plethora of sensors. It has removed the HDMI port on the BBB and also updated the 5V barrel to Micro USB host. It will Boot Linux in under 10 seconds and get started on development in less than 5 minutes with just a single USB cable.
+**Beaglebone Green** is a cost efficient ($39), open-hardware, community-supported development platform for developers ideal for IoT solutions. It is based on the open-source hardware design of BeagleBone Black (BBB) with some modifications. It has two Grove connectors usefull for a plethora of sensors usefull for PlegmaOpenBMS and smartphone solutions in general. BBG does not have an HDMI port and also the 5V barrel is changed to Micro USB host. It will Boot Linux in under 10 seconds.
 
 ![BBG](http://www.seeedstudio.com/document/10201002703.jpg) 
 
@@ -26,6 +26,7 @@ Another important characteristic of BBG is the OS Compatibility:
 Debian Linux is already installed in the internal eMMC 4GB, of the latest version of BBB/BBG, so you can do stuff headless (without monitor) straight away by hooking an ethernet cable and powering up BBB over USB. Note: use a dedicated PC USB (not a hub, where power is shared across).
 (had to press reset for it to boot) ...and blue leds are flashing, Debian is up and running.... but what's the IP address ?
  
+#1. Where is my BBG
 You can find out it’s IP with a number of ways, the easiest one is to try this:
 http://beaglebone.lan
 this should by default work on linux/mac but for windows you need to have an mDNS/bonjour service installed.
@@ -38,7 +39,7 @@ of course SSH will work too, username root , with blank password.
 (can use putty.exe on windows)
  
  
-2) Installing JAVA
+#2.Installing JAVA
 
 You can easily install java in BBB via the repository like this:
  
@@ -72,7 +73,7 @@ java version "1.8.0"
 Java(TM) SE Embedded Runtime Environment (build 1.8.0-b132)
 Java HotSpot(TM) Embedded Client VM (build 25.0-b70, mixed mode)
 
-3) Install Openhab
+#3. Install Openhab
 
  1) Add the openHAB Bintray Repositories key to the apt-keyring
 
