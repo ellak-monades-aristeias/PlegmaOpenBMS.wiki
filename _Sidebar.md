@@ -1,6 +1,6 @@
 Plegma OpenBMS Features
  * New user interfaces
-  * [[PlegmaOpenBMS UI|plegmaUI]]
+  * [[PlegmaOpenBMS UI|PlegmaOpenBMS-User-Interface]]
 
 Bindings
   * [[SMA sunnywebbox|sunnywebbox-binding]]
