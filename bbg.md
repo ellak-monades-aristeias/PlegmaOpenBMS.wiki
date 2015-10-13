@@ -1,4 +1,6 @@
-**Beaglebone Green** is a cost efficient ($39), open-hardware, community-supported development platform for developers ideal for IoT solutions. It is based on the open-source hardware design of BeagleBone Black (BBB) with some modifications. It has two Grove connectors usefull for a plethora of sensors usefull for PlegmaOpenBMS and smartphone solutions in general. BBG does not have an HDMI port and also the 5V barrel is changed to Micro USB host. It will Boot Linux in under 10 seconds.
+It's possible to have PlegmaOpenBMS running on a RPi2 or Intel NUC following OpenHAB deployment instructions. A less common, but highly efficient approach is to use a BeagleBone board.
+
+**Beaglebone Green** is a cost efficient ($39), open-hardware, community-supported development platform for developers ideal for IoT solutions. It is based on the open-source hardware design of BeagleBone Black (BBB) with some modifications. It has two Grove connectors that can connect to a plethora of sensors usefull for PlegmaOpenBMS and smart-home solutions in general. BBG does not have an HDMI port (only headless) and also the 5V barrel is changed to Micro USB host. It will Boot Linux in under 10 seconds.
 
 ![BBG](http://www.seeedstudio.com/document/10201002703.jpg) 
 
@@ -178,14 +180,59 @@ You may start now the openhab service
 [ ok ] Starting openhab (via systemctl): openhab.service.
 service openhab status
 
-find / -name openhab
-/var/log/openhab
-/var/lib/openhab
-/etc/init.d/openhab
-/etc/openhab
-/etc/default/openhab
-/usr/share/openhab
+    find / -name openhab
+    /var/log/openhab
+    /var/lib/openhab
+    /etc/init.d/openhab
+    /etc/openhab
+    /etc/default/openhab
+    /usr/share/openhab
  
 Unfortunately openhab spreads on the above directories, (vs installing it manually from a zip, which keeps everything in one place)
 If you want to replicate the demo you can download/extract the demo zip in /usr/share/openhab
 If something is wrong you will need to see the log: /var/log/openhab/openhab.log
+
+After experimenting with a number of hardware sensors, we concluded using zwave devices and specificaly smart wall-plugs from Fibaro, combined with Aeaon Labs Z-Stick S2.
+
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/bbg-rpi.jpg)
+
+
+
+#Z-Wave On The BBG (or RPi)
+
+If you want OpenHAB to control Z-Wave devices, you need to first add hardware that will enable it to act as a Z-Wave Controller. You can buy a USB stick (like a Z-Stick or UZB), or a raZberry board if you are using RPi.
+
+**Install The Z-Wave Binding**
+
+Paste the zwave bundle addon, e.g:
+
+   sudo cp org.openhab.binding.zwave-1.7.0.jar /usr/share/openhab/addons/org.openhab.binding.zwave-1.7.0.jar
+
+Then enable Z-Wave in the OpenHAB config file:
+sudo nano  /usr/share/configurations/openhab.cfg
+Look for the section titled Z-Wave Binding. There are only 2 properties you need to activate (by removing the # at the front).  zwave:port is the port of your Z-Wave Controller. If you have a raZberry, it's /dev/ttyAMA0. A USB stick would be /dev/ttyUSB0.
+zwave:healtime is the time for the daily network heal. You can probably leave this at 2 (2AM).
+
+#Install HABmin
+HABmin is "a web administration console for openHAB". 
+https://github.com/cdjackson/HABmin
+We need this to configure the Z-Wave network, and zwave devices. The following commands will download HABmin 0.1.3, unzip it, and clean up files we don't need. We're deleting the 1.5.0 Z-Wave binding HABmin comes with because we already installed a more recent version in the previous section.
+
+cd /usr/share
+sudo wget https://github.com/cdjackson/HABmin/releases/download/0.1.3-snapshot/habmin.zip
+sudo unzip habmin.zip
+sudo rm habmin.zip
+sudo rm addons/org.openhab.binding.zwave-1.5.0-SNAPSHOT.jar
+
+restart OpenHAB and at http://locahost:8080/habmin you will see HABmin.
+
+![](https://github.com/cdjackson/HABmin/wiki/habmin_bindingconfig.png)
+
+Click on the Configuration tab at the top, then click on Bindings in the bottom left corner, and select the zwave binding. The Devices tab in the right half is where you can include and exclude nodes. You need to pair zwave devices with your controller (include) before you can use it in OpenHAB. If you are using the Z-Stick S2 you can also use the blue button.  
+
+Here are more details on the zwave binder
+https://github.com/openhab/openhab/wiki/Z-Wave-Binding
+
+
+
+
