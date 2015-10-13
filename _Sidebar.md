@@ -14,4 +14,5 @@ Bigdata Backend
  * [SiteWhere.org](https://github.com/ellak-monades-aristeias/PlegmaOpenBMS/blob/clean/sitewhere.md)
  * [[SlamData.com]]
 
-
+Recommended Hardware
+* [[BeagleBone Green with Zwave|bbg]]
