@@ -11,7 +11,7 @@
   * [[Plegma mysql Persistence|psql-Persistence]]
 
 Bigdata Backend
- * [[SiteWhere.org]]
+ * [SiteWhere.org](https://github.com/ellak-monades-aristeias/PlegmaOpenBMS/blob/clean/sitewhere.md)
  * [[SlamData.com]]
 
 
