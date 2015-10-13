@@ -10,6 +10,13 @@ Features include:
 *   pies and quages
 *   multiple sitemaps
 
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/1.png)
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/2.png)
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/3.png)
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/4.png)
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/5.png)
+![](https://raw.githubusercontent.com/wiki/ellak-monades-aristeias/PlegmaOpenBMS/7.png)
+
 **Security:**
 User authentication is based on users.cfg (standrard openhab approach)
 https://github.com/ellak-monades-aristeias/PlegmaOpenBMS/blob/Plegma_1.5.1/distribution/openhabhome/configurations/users.cfg
