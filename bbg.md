@@ -31,7 +31,8 @@ http://beaglebone.lan
 this should by default work on linux/mac but for windows you need to have an mDNS/bonjour service installed.
 (if you can’t be bother with bonjour, try Android FING or see your access point / modem DHCP list)
 and you will see this web site running on BBB
-bbb_home.png
+
+![](http://beagleboard.org/static/images/bone101.png)
  
 of course SSH will work too, username root , with blank password.
 (can use putty.exe on windows)
