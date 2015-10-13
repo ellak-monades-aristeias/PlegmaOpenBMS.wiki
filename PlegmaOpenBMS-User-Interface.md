@@ -1,17 +1,15 @@
 ​​This is an addon user interface, for OpenHAB with additional features focused towards energy monitoring/managment, as described in the PlegmaOpenBMS.
 
-**Security**
+**Security:**
 User authentication is based on users.cfg (standrard openhab approach)
 https://github.com/PlegmaLabs/openhab/blob/Plegma_1.5.1/distribution/openhabhome/configurations/users.cfg
-
 ​​However, we have made some modifications to rest io service, so that we can have a public login and all the rest secure accessible after login.
 https://github.com/PlegmaLabs/openhab/tree/Plegma_1.5.1/bundles/io/org.openhab.io.rest.login
 
-Currently PlegmaOpenBMS UI requires two bundles: the custom authentication​ ​bundle​, and the​ ​psql persistance​ ​​for serving the charts. 
-
-In terms of configuration:
-​-​everything is dynamic based on sitemap/items rest service​ (however our navigation hirerachy is ignoring groups, and follows nested items only)
-​-​we require additonal context in the sitemap, however we stay backwards compatible with original openhab sitemap, (e.g. Chart metadata are stored the "service" element)
+**Configuration:**
+​UI structure and items are all dynamic based on sitemap/items rest service​ (however our navigation hirerachy is ignoring groups, and follows nested items only)
+​
+We require additonal context in the sitemap, however we stay backwards compatible with original openhab sitemap, (e.g. Chart metadata are stored the "service" element)
 https://github.com/PlegmaLabs/openhab/blob/Plegma_1.5.1/distribution/openhabhome/configurations/sitemaps/demo.sitemap
 
 for example:​ ​​​Chart label="Energy" item=HEM_E1 period=d service="range=last_week|now,charttype=barcharts,stacked=true,args=deltahour,items=HEM_E1|HEM_E2|HEM_E3"
@@ -21,11 +19,13 @@ charttype can be "highcharts" for line chart, "barchart" "pie" or 'gauge". If ba
 item is used for picking up units (and needs to be unique in the tree-level, due to a small bug, so I iterate through them)
 items is used for the data to display, and it supports multiple seperated by "|"
 
-- we support icons, and colors in single items eg: Text item=Energy_used_today icon="flash" valuecolor=["Azure"]
+We support icons, and colors in single items eg: Text item=Energy_used_today icon="flash" valuecolor=["Azure"]
 
-​- one can easily add custom content in any level, by adding an html file, in the customcontent folder, and giving the same name to a text label in the sitemap
+​One can easily add custom content in any level, by adding an html file, in the customcontent folder, and giving the same name to a text label in the sitemap
 
 e.g. in solar sitemap
 Text label="Map" icon="road" {​ ​Text​ ​}
 is loading the map.html file, which contains an openstreetmap / leaf page with some markers loading values directly from the rest service
 https://github.com/PlegmaLabs/openhab/tree/Plegma_1.5.1/distribution/openhabhome/webapps/canvas/templates/customcontent
+
+Currently PlegmaOpenBMS UI requires two bundles: the custom authentication​ ​bundle​, and the​ ​psql persistance​ ​​for serving the charts. 
