@@ -1,13 +1,13 @@
-[[Plegma Features|Feature-Overview]]
- * User Interfaces
-  * [[Plegma UI|plegmaUI]]
+Plegma OpenBMS Features
+ * New user interfaces
+  * [[PlegmaOpenBMS UI|plegmaUI]]
 
- * [[Bindings]]
+Bindings
   * [[SMA sunnywebbox|sunnywebbox-binding]]
   * [[Janitza UGM 96RME|janitza-binding]]
   * [[Plugwise|plugwise-binding]]
 
- * [[Persistence]]
+Persistence
   * [[Plegma mysql Persistence|psql-Persistence]]
 
 Bigdata Backend
